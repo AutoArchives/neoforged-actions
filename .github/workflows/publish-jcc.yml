@@ -14,7 +14,7 @@ on:
             required: true
         JCC_GH_APP_KEY:
             required: true
-        GIST_TOKEN:
+        JCC_GIST_TOKEN:
             required: false
 
 jobs:
@@ -32,7 +32,7 @@ jobs:
         uses: neoforged/action-jar-compatibility@v1
         env:
           GITHUB_TOKEN: ${{ steps.gen_repo_token.outputs.token }}
-          GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
+          GIST_TOKEN: ${{ secrets.JCC_GIST_TOKEN }}
         with:
           self-name: 'neoforged-compatibility-checks[bot]'
           beta-version-pattern: ${{ inputs.beta_version_pattern }}
